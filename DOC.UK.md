@@ -141,7 +141,7 @@ png, err := resp.Data[0].Bytes() // декодує inline base64; ErrNoImageByte
 `Bytes` читає те, що провайдер надіслав inline, і не робить I/O: картинка,
 повернута URL-ом, дає `ErrNoImageBytes` з ним усередині, бо завантаження - це
 мережевий виклик із вашими таймаутами й проксі-правилами. Nil-запит -
-`ErrNoImageRequest`. Ендпоінт xAI бере форму OpenAI, але менший піднабір - тут
+`ErrNoImageRequest`. Ендпоінт xAI бере звичний запит зображень, але менший піднабір - тут
 немає ручок size, quality чи style, тож ці поля свідомо відсутні, а не приймаються
 й ігноруються. `ImageResponse.Usage` - це `*ImageUsage`, заповнений коли xAI
 звітує токени, і nil коли ні. Ті самі імена (`ImageData.Bytes`, `ErrNoImageBytes`,

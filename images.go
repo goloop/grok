@@ -28,7 +28,7 @@ var (
 
 // ImageRequest is the native image generation request.
 //
-// The xAI images endpoint takes the OpenAI shape but a smaller subset of it:
+// The xAI images endpoint takes the common image request but a smaller subset of it:
 // there is no size, quality or style knob, so those fields are deliberately
 // absent rather than accepted and ignored. ResponseFormat is kept because xAI
 // does honor it.
