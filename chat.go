@@ -290,7 +290,7 @@ func chatMessages(req *ai.Request, system string) []ChatMessage {
 						Type: "function",
 						Function: ChatFunctionCall{
 							Name:      v.Name,
-							Arguments: string(v.Input),
+							Arguments: toolArguments(v.Input),
 						},
 					})
 				}
@@ -324,7 +324,9 @@ func userContent(parts []ai.Part) any {
 	for _, p := range parts {
 		switch v := p.(type) {
 		case ai.Text:
-			cps = append(cps, contentPart{Type: "text", Text: v.Text})
+			if v.Text != "" { // an empty text part is refused
+				cps = append(cps, contentPart{Type: "text", Text: v.Text})
+			}
 		case ai.Image:
 			url := v.URL
 			if len(v.Data) > 0 {
@@ -413,4 +415,14 @@ func chatToResponse(cr *ChatResponse) (*ai.Response, error) {
 		})
 	}
 	return resp, nil
+}
+
+// toolArguments renders the arguments of a replayed tool call. A call without
+// arguments carries an empty object: the field holds a JSON document, and an
+// empty string is not one.
+func toolArguments(in json.RawMessage) string {
+	if len(in) == 0 || string(in) == "null" {
+		return "{}"
+	}
+	return string(in)
 }
